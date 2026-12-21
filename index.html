@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Emojis e Códigos para Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>Emojis e <span class="hl">códigos</span><br>para o seu site</h1>
+        <p>Escolha um emoji, clique nele e copie o código pronto para usar no HTML, no CSS ou no JavaScript dos seus projetos.</p>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">🌙 Tema</button>
+    </div>
+    <div class="hero-emojis" aria-hidden="true">
+      <span>😀</span><span>🚀</span><span>❤️</span><span>🎉</span><span>💻</span><span>🔥</span><span>⭐</span><span>🐱</span>
+    </div>
+    <div class="hero-stats">
+      <div><strong id="statTotal">–</strong>emojis na vitrine</div>
+      <div><strong id="statCats">–</strong>categorias</div>
+      <div><strong>5</strong>formatos de código</div>
+    </div>
+  </header>
+
+  <section class="toolbar" aria-label="Busca e filtros">
+    <div class="search-row">
+      <label class="search-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="search" type="search" placeholder="Buscar pelo nome: coração, foguete, café…" autocomplete="off" aria-label="Buscar emoji pelo nome">
+      </label>
+      <div class="mode" role="group" aria-label="O que acontece ao clicar num emoji">
+        <button type="button" data-mode="detail" aria-pressed="true">Ver códigos</button>
+        <button type="button" data-mode="emoji" aria-pressed="false">Copiar emoji</button>
+        <button type="button" data-mode="html" aria-pressed="false">Copiar HTML</button>
+      </div>
+    </div>
+    <p class="mode-label">Categorias</p>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <p class="result-line" id="resultLine" role="status"></p>
+
+  <div class="recent" id="recent">
+    <span class="lbl">Copiados agora:</span>
+  </div>
+
+  <main>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">
+      <span class="big">🫥</span>
+      Nenhum emoji encontrado com esse nome.<br>Tente outra palavra, como “coração”, “gato” ou “seta”.
+    </div>
+  </main>
+
+  <section class="guide">
+    <h2>Como usar no seu site</h2>
+    <p>O mesmo emoji pode entrar no código de três jeitos. O mais simples é colar o emoji direto no HTML; os códigos são úteis quando você quer gerar o emoji pelo CSS ou pelo JavaScript, ou quando o arquivo não aceita o caractere colado.</p>
+    <div class="guide-grid">
+      <article class="guide-card">
+        <h3>1. No HTML</h3>
+        <p>Cole o emoji direto no texto ou use o código decimal <b>&amp;#128512;</b>. Os dois mostram o mesmo rosto sorrindo.</p>
+        <pre>&lt;p&gt;Olá! 😀&lt;/p&gt;
+&lt;p&gt;Olá! &amp;#128512;&lt;/p&gt;</pre>
+      </article>
+      <article class="guide-card">
+        <h3>2. No CSS</h3>
+        <p>Com <b>content</b> e o código hexadecimal, o emoji aparece antes ou depois de um elemento, sem mexer no HTML.</p>
+        <pre>.aviso::before {
+  content: "\1F600";
+  margin-right: 8px;
+}</pre>
+      </article>
+      <article class="guide-card">
+        <h3>3. No JavaScript</h3>
+        <p>Use <b>\u{1F600}</b> dentro de uma string para colocar o emoji numa variável, num alerta ou no texto da página.</p>
+        <pre>const emoji = "\u{1F600}";
+document.querySelector("h1")
+  .textContent = "Olá! " + emoji;</pre>
+      </article>
+    </div>
+    <div class="tip">
+      💡 Para o emoji colado direto aparecer certinho, o seu HTML precisa ter
+      <code>&lt;meta charset="UTF-8"&gt;</code> dentro do <code>&lt;head&gt;</code> — é a mesma linha que você já usa nos seus projetos.
+      E para mudar o tamanho do emoji, é só mudar o <code>font-size</code> dele no CSS, igual a uma letra.
+    </div>
+  </section>
+
+  <footer>Feito para consultar e copiar enquanto você programa 💻</footer>
+</div>
+
+<div class="backdrop" id="backdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName">
+    <div class="sheet-head">
+      <div class="sheet-glyph" id="sheetGlyph" aria-hidden="true">😀</div>
+      <div>
+        <h2 id="sheetName">Emoji</h2>
+        <p class="cat" id="sheetCat"></p>
+        <p class="uni" id="sheetUni"></p>
+      </div>
+      <button class="close-btn" id="closeBtn" type="button" aria-label="Fechar detalhes">✕</button>
+    </div>
+
+    <div class="size-row">
+      <label for="sizeRange">Tamanho no site</label>
+      <input type="range" id="sizeRange" min="16" max="96" step="2" value="62" aria-label="Tamanho do emoji no site, em pixels">
+      <output id="sizeOut" for="sizeRange">font-size: 62px</output>
+    </div>
+
+    <h3>Copiar o código</h3>
+    <div class="code-rows" id="codeRows"></div>
+
+    <h3>Exemplos prontos</h3>
+    <div class="examples" id="examples"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
